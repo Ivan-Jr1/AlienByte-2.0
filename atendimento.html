@@ -37,25 +37,27 @@
       <div class="form_box">
         <h2 class="title">Envie sua mensagem</h2>
 
-        <form action="" method="get">
+        <form id="contact-form">
           <div class="form-input-group">
             <i class="bx bx-user" aria-hidden="true"></i>
-            <input type="text" name="name" class="form-input" placeholder="Seu nome">
+            <input type="text" name="name" class="form-input" placeholder="Seu nome" aria-label="Seu nome" required>
           </div>
           <div class="form-input-group">
             <i class="bx bx-envelope" aria-hidden="true"></i>
-            <input type="email" name="email" class="form-input" placeholder="Seu E-mail">
+            <input type="email" name="email" class="form-input" placeholder="Seu E-mail" aria-label="Seu e-mail" required>
           </div>
           <div class="form-input-group form-input-group--full">
             <i class="bx bx-edit-alt" aria-hidden="true"></i>
-            <input type="text" name="subject" class="form-input" placeholder="Assunto">
+            <input type="text" name="subject" class="form-input" placeholder="Assunto" aria-label="Assunto" required>
           </div>
 
-          <textarea name="message" class="form-input" placeholder="Digite sua mensagem"></textarea>
+          <textarea name="message" class="form-input" placeholder="Digite sua mensagem" aria-label="Mensagem" required></textarea>
 
           <button type="submit" class="botao">
             Enviar mensagem <i class="bx bx-send" aria-hidden="true"></i>
           </button>
+
+          <p class="contact-status" role="status"></p>
         </form>
       </div>
     </div>
@@ -67,6 +69,7 @@
   <script src="assets/js/script.js"></script>
   <script src="assets/js/cart.js"></script>
   <script src="assets/js/wishlist.js"></script>
+  <script src="assets/js/contact.js"></script>
 </body>
 
 </html>

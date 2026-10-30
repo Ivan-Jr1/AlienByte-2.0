@@ -2236,8 +2236,14 @@
 
     .form_box .form-input-group--full,
     .form_box textarea,
-    .form_box button {
+    .form_box button,
+    .form_box .contact-status {
       grid-column: 1 / -1;
+    }
+
+    .form_box .contact-status {
+      color: var(--primary-color);
+      font-weight: 700;
     }
 
     .form_box textarea {
