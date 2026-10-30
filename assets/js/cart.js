@@ -1,7 +1,7 @@
 const CART_STORAGE_KEY = "alienbyte_cart";
 
 function formatPriceBRL(price) {
-  return price.toFixed(2).replace(".", ",");
+  return price.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function escapeHtml(text) {
