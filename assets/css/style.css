@@ -1615,7 +1615,11 @@
     }
 
     .item-title {
+      margin: 50px 0 0.67em;
+      color: #34a55d;
       font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
       text-transform: capitalize;
     }
 
