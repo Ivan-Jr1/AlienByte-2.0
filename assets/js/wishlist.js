@@ -1,13 +1,8 @@
-// formatPriceBRL, escapeHtml e addToCart vêm de cart.js, carregado antes deste arquivo
+// formatPriceBRL, escapeHtml, readStoredList, readCardProduct e addToCart vêm de cart.js, carregado antes deste arquivo
 const WISHLIST_STORAGE_KEY = "alienbyte_wishlist";
 
 function getWishlist() {
-  try {
-    const raw = localStorage.getItem(WISHLIST_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
+  return readStoredList(WISHLIST_STORAGE_KEY);
 }
 
 function saveWishlist(items) {
@@ -103,12 +98,7 @@ function initWishlist() {
       const card = toggleBtn.closest("[data-id]");
       if (!card) return;
       bump(toggleBtn);
-      toggleWishlist({
-        id: card.dataset.id,
-        name: card.dataset.name,
-        price: parseFloat(card.dataset.price),
-        img: card.dataset.img,
-      });
+      toggleWishlist(readCardProduct(card));
       return;
     }
 

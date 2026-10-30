@@ -32,13 +32,27 @@ function confirmButtonFeedback(button) {
   }, 1200);
 }
 
-function getCart() {
+// localStorage pode ter JSON corrompido ou estar bloqueado; nesses casos trata como lista vazia
+function readStoredList(key) {
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
   }
+}
+
+function readCardProduct(card) {
+  return {
+    id: card.dataset.id,
+    name: card.dataset.name,
+    price: parseFloat(card.dataset.price),
+    img: card.dataset.img,
+  };
+}
+
+function getCart() {
+  return readStoredList(CART_STORAGE_KEY);
 }
 
 function saveCart(items) {
@@ -163,12 +177,7 @@ function initCart() {
       event.preventDefault();
       const card = event.target.closest("[data-id]");
       if (!card) return;
-      addToCart({
-        id: card.dataset.id,
-        name: card.dataset.name,
-        price: parseFloat(card.dataset.price),
-        img: card.dataset.img,
-      });
+      addToCart(readCardProduct(card));
       bump(document.querySelector(".cart-link"));
       confirmButtonFeedback(event.target);
       return;
@@ -176,8 +185,7 @@ function initCart() {
 
     const stepBtn = event.target.closest(".cart-item__step");
     if (stepBtn) {
-      const items = getCart();
-      const item = items.find((i) => i.id === stepBtn.dataset.id);
+      const item = getCart().find((i) => i.id === stepBtn.dataset.id);
       if (item) setQty(item.id, item.qty + Number(stepBtn.dataset.step));
       return;
     }
