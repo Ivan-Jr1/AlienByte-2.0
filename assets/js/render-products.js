@@ -22,7 +22,7 @@ function renderProductGrid(products, containerId) {
           <p class="item-price"><small>R$</small>${whole},<small>${cents}</small></p>
         </div>
         <div class="item-footer">
-          <button type="button" class="btn1 btn-success js-add-to-cart">Comprar</button>
+          <button type="button" class="btn1 btn-success js-add-to-cart js-buy-now">Comprar</button>
           <button type="button" class="btn1 btn-border js-add-to-cart">Carrinho</button>
         </div>
       </div>

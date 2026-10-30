@@ -173,13 +173,18 @@ function initCart() {
   renderCartPage();
 
   document.addEventListener("click", (event) => {
-    if (event.target.matches(".js-add-to-cart")) {
+    const addBtn = event.target.closest(".js-add-to-cart");
+    if (addBtn) {
       event.preventDefault();
-      const card = event.target.closest("[data-id]");
+      const card = addBtn.closest("[data-id]");
       if (!card) return;
       addToCart(readCardProduct(card));
+      if (addBtn.matches(".js-buy-now")) {
+        window.location.href = "carrinho.html";
+        return;
+      }
       bump(document.querySelector(".cart-link"));
-      confirmButtonFeedback(event.target);
+      confirmButtonFeedback(addBtn);
       return;
     }
 
