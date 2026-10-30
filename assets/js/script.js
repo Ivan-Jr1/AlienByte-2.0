@@ -4,6 +4,7 @@ function initNavBehavior() {
   const menuOpenBtn = document.querySelector(".menu-toggle");
   const menuCloseBtn = document.querySelector(".menu-close");
   const overlay = document.querySelector(".nav-overlay");
+  if (!navLinks || !menuOpenBtn || !menuCloseBtn || !overlay) return;
 
   const openMenu = () => {
     navLinks.classList.add("nav-links--open");

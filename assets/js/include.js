@@ -2,10 +2,16 @@
 async function loadPartial(url, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  const res = await fetch(url);
-  container.innerHTML = await res.text();
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    container.innerHTML = await res.text();
+  } catch (error) {
+    console.error(`Falha ao carregar ${url}:`, error);
+  }
 }
 
+// dispara mesmo se um partial falhar, para carrinho e favoritos continuarem funcionando
 Promise.all([
   loadPartial("partials/nav.html", "nav-placeholder"),
   loadPartial("partials/footer.html", "footer-placeholder"),
