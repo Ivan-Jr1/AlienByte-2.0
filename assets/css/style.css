@@ -1182,24 +1182,119 @@
 
     }
 
-    .tit_pcs_gverd {
-      display: flex;
-      flex-wrap: wrap;
-      list-style: none;
-      gap: clamp(20px, 6vw, 150px);
-      justify-content: space-evenly;
-      color: #34a55d;
-      font: 18px 'Poppins', sans-serif;
-      font-weight: bolder;
-      padding: 20px 0 0px 0;
-      text-transform: uppercase;
-      position: relative;
-      transition: 1s;
+    /* ENCONTRE O PC IDEAL: cards escuros por perfil de uso, para quebrar o branco entre o slider e os departamentos */
+    .pc-profiles {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 0 var(--space-4) var(--space-5);
     }
 
-    .tit_pcs_gverd:hover {
-      transform: translateY(-5px);
-      transition: all 0.5s;
+    .pc-profiles__subtitle {
+      margin-top: var(--space-2);
+      text-align: center;
+      color: var(--page-heading-soft);
+    }
+
+    .pc-profiles__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: clamp(var(--space-4), 3vw, var(--space-6));
+      margin-top: var(--space-5);
+      list-style: none;
+    }
+
+    .pc-profile {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      border: 1px solid var(--surface-elevated-shadow);
+      border-radius: var(--radius-md);
+      /* brilho na cor do tema atrás da imagem, como no slider e nas placas de vídeo */
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.16), transparent 32%),
+        radial-gradient(circle at 50% 28%, rgba(var(--secondary-rgb), 0.24), transparent 58%),
+        var(--primary);
+      color: var(--text-color-light);
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .pc-profile:hover,
+    .pc-profile:focus-visible {
+      border-color: var(--secondary);
+      transform: translateY(-4px);
+    }
+
+    .pc-profile:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 3px;
+    }
+
+    .pc-profile__img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      margin-bottom: var(--space-2);
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+    }
+
+    .pc-profile__title {
+      font-size: var(--text-lg);
+      font-weight: 700;
+    }
+
+    .pc-profile__desc {
+      flex: 1;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .pc-profile__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      margin-top: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .pc-profile__cta i {
+      font-size: var(--text-lg);
+      transition: transform var(--transition-fast);
+    }
+
+    .pc-profile:hover .pc-profile__cta i {
+      transform: translateX(4px);
+    }
+
+    @media screen and (max-width: 600px) {
+      .pc-profiles__grid {
+        gap: var(--space-3);
+      }
+
+      .pc-profile {
+        padding: var(--space-3);
+      }
+
+      .pc-profile__img {
+        height: 110px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pc-profile,
+      .pc-profile__cta i {
+        transition: none;
+      }
+
+      .pc-profile:hover,
+      .pc-profile:focus-visible,
+      .pc-profile:hover .pc-profile__cta i {
+        transform: none;
+      }
     }
 
     /* PAGE DE DEPARTAMENTO */
