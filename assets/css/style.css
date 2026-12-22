@@ -29,7 +29,9 @@
 
       --nav-top-height: 74px;
       --nav-bottom-height: 46px;
-      --nav-height: calc(var(--nav-top-height) + var(--nav-bottom-height));
+      /* season.js liga a faixa do evento; fora de eventos ela não ocupa espaço */
+      --season-bar-height: 0px;
+      --nav-height: calc(var(--season-bar-height) + var(--nav-top-height) + var(--nav-bottom-height));
 
       --pill-promo: var(--secondary);
       --pill-cupom: var(--primary-color);
@@ -2494,5 +2496,133 @@
       .promo-card:active {
         transform: none;
         scale: none;
+      }
+    }
+
+
+    /* TEMAS SAZONAIS: season.js define data-season no <html>; cada evento só troca tokens e liga a decoração */
+    :root[data-season="natal"] {
+      --secondary: #ff3b4e;
+      --secondary-rgb: 255, 59, 78;
+      --accent-hover: #ff6b7a;
+      --accent-bright: #ffd166;
+      --pill-frete: #f5c542;
+    }
+
+    :root[data-season="ano-novo"] {
+      --secondary: #f5c542;
+      --secondary-rgb: 245, 197, 66;
+      --primary-color: #a67c00;
+      --accent-hover: #ffd76a;
+      --accent-bright: #ffe8a3;
+      --pill-frete: #ffd76a;
+    }
+
+    :root[data-season] {
+      --season-bar-height: 32px;
+    }
+
+    /* texto branco não tem contraste sobre o dourado */
+    :root[data-season="ano-novo"] .btn-success {
+      color: #000;
+    }
+
+    .season-bar {
+      flex-shrink: 0;
+      height: var(--season-bar-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-3);
+      background: var(--secondary);
+      color: #000;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .season-bar__countdown {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :root[data-season="ano-novo"] .season-bar i {
+      animation: season-twinkle 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes season-twinkle {
+      from { opacity: 0.35; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .logo-text {
+      position: relative;
+    }
+
+    :root[data-season="natal"] .logo-text::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: -9px;
+      width: 24px;
+      height: 20px;
+      transform: rotate(-18deg);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3 16 Q8 2 20 4 L18 16 Z' fill='%23ff3b4e'/%3E%3Crect x='1' y='14' width='19' height='5' rx='2.5' fill='%23fff'/%3E%3Ccircle cx='20' cy='4' r='3' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+      pointer-events: none;
+    }
+
+    :root[data-season="ano-novo"] .logo-text::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      right: -14px;
+      width: 14px;
+      height: 14px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z' fill='%23f5c542'/%3E%3C/svg%3E") no-repeat center / contain;
+      animation: season-twinkle 1.4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    /* neve do Natal: criada por season.js só quando o visitante não pediu menos movimento */
+    .season-snow {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .season-snow span {
+      position: absolute;
+      top: -10px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
+      opacity: 0.8;
+      animation: season-fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes season-fall {
+      to { transform: translate(var(--drift), 105vh); }
+    }
+
+    @media (max-width: 600px) {
+      .season-bar {
+        font-size: var(--text-xs);
+      }
+
+      .season-bar__extra {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .season-bar i,
+      .logo-text::after {
+        animation: none;
       }
     }
