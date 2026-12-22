@@ -135,3 +135,113 @@ section.slider {
         display: none;
     }
 }
+
+/* SLIDER DA HOME: texto em HTML sobre fundo escuro, com brilho na cor de destaque do tema */
+.hero-slide {
+    width: 100%;
+    min-height: clamp(340px, 32vw, 460px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5) clamp(72px, 9vw, 140px);
+    background:
+        radial-gradient(circle at 75% 50%, rgba(var(--secondary-rgb), 0.28), transparent 45%),
+        var(--primary);
+    color: var(--text-color-light);
+    text-align: left;
+}
+
+.hero-slide__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    max-width: 520px;
+}
+
+.hero-slide__tag {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+/* sobrescreve o h2 global (pequeno e fino), pensado para o rodapé */
+.hero-slide__title {
+    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-color-light);
+}
+
+.hero-slide__desc {
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    color: var(--text-muted);
+}
+
+.hero-slide__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    margin-top: var(--space-2);
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--secondary);
+    color: #000;
+    font-weight: 600;
+    transition: background var(--transition-fast);
+}
+
+.hero-slide__cta:hover,
+.hero-slide__cta:focus-visible {
+    background: var(--accent-hover);
+}
+
+.hero-slide__cta:focus-visible {
+    outline: 2px solid var(--text-color-light);
+    outline-offset: 3px;
+}
+
+.slider--hero .hero-slide__img {
+    width: 100%;
+    height: clamp(220px, 26vw, 380px);
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+/* variantes do slide 1: a padrão aparece fora de eventos; durante um evento, só a dele */
+.hero-slide__variant {
+    display: none;
+}
+
+.hero-slide__variant[data-variant="padrao"],
+:root[data-season="natal"] .hero-slide__variant[data-variant="natal"],
+:root[data-season="ano-novo"] .hero-slide__variant[data-variant="ano-novo"] {
+    display: grid;
+}
+
+:root[data-season] .hero-slide__variant[data-variant="padrao"] {
+    display: none;
+}
+
+@media screen and (max-width: 900px) {
+    .hero-slide {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4) var(--space-4) var(--space-6);
+        text-align: center;
+    }
+
+    .hero-slide__text {
+        align-items: center;
+    }
+
+    .slider--hero .hero-slide__img {
+        order: -1;
+        height: 180px;
+    }
+}

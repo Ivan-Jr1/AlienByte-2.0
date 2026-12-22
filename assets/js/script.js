@@ -27,6 +27,15 @@ function initNavBehavior() {
 
 document.addEventListener("partialsLoaded", initNavBehavior);
 
+// o ano do rodapé vem do relógio do visitante, para o © nunca ficar desatualizado
+function initFooterYear() {
+  document.querySelectorAll("[data-current-year]").forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+}
+
+document.addEventListener("partialsLoaded", initFooterYear);
+
 // anima a entrada dos cards (produto e lançamentos) quando eles aparecem na tela
 function initScrollReveal() {
   const targets = document.querySelectorAll(".item, .promo-card");

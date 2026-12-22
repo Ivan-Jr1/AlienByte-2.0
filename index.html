@@ -8,6 +8,7 @@
   <link rel="shortcut icon" href="assets/img/alienn.ico" type="image/x-icon">
   <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
   <script src="assets/js/theme.js"></script>
+  <script src="assets/js/season.js"></script>
   <script src="assets/js/slide.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Loja gamer AlienByte: mouses, teclados, headsets, monitores, gabinetes, cadeiras e consoles com frete grátis." />
@@ -17,26 +18,68 @@
 <body>
   <div id="nav-placeholder"></div>
 
-  <!-- SLIDER ANIMADO -->
-  <section class="slider">
+  <!-- SLIDER ANIMADO: texto em HTML; slide.js controla rádios, setas, pontos e swipe -->
+  <section class="slider slider--hero" aria-roledescription="carrossel" aria-label="Destaques da AlienByte">
     <div class="slider-content">
       <input type="radio" name="btn-radio" id="radio1" />
       <input type="radio" name="btn-radio" id="radio2" />
       <input type="radio" name="btn-radio" id="radio3" />
 
+      <!-- o slide 1 troca de conteúdo conforme o data-season definido por season.js -->
       <div class="slide-box primeiro">
-        <img class="img-desktop" src="assets/img/slide/1.jpg" alt="AlienByte" />
-        <img class="img-mobile" src="assets/img/slide/slide 1 mob.jpg" alt="AlienByte" />
+        <div class="hero-slide hero-slide__variant" data-variant="padrao">
+          <div class="hero-slide__text">
+            <span class="hero-slide__tag">AlienByte</span>
+            <h2 class="hero-slide__title">Tecnologia de outro planeta para o seu setup</h2>
+            <p class="hero-slide__desc">Periféricos, hardware e games com os melhores preços da galáxia.</p>
+            <a class="hero-slide__cta" href="promocao.html">Ver promoções <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+          </div>
+          <img class="hero-slide__img" src="assets/img/promo/hora-do-play/4090 ².png" alt="Placa de vídeo MSI GeForce RTX 4090 Gaming Trio" />
+        </div>
+
+        <div class="hero-slide hero-slide__variant" data-variant="natal">
+          <div class="hero-slide__text">
+            <span class="hero-slide__tag">Especial de Natal</span>
+            <h2 class="hero-slide__title">O Papai Noel pegou carona na nossa nave</h2>
+            <p class="hero-slide__desc">Controles, periféricos e hardware para presentear quem joga.</p>
+            <a class="hero-slide__cta" href="promocao.html">Ver presentes <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+          </div>
+          <img class="hero-slide__img" src="assets/img/promo/hora-do-play/controle ps5.png" alt="Controle DualSense edição Marvel na caixa" loading="lazy" />
+        </div>
+
+        <div class="hero-slide hero-slide__variant" data-variant="ano-novo">
+          <div class="hero-slide__text">
+            <span class="hero-slide__tag">Especial de Ano Novo</span>
+            <h2 class="hero-slide__title">Ano novo, setup novo</h2>
+            <p class="hero-slide__desc">Comece o ano com o equipamento que você merece.</p>
+            <a class="hero-slide__cta" href="promocao.html">Montar meu setup <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+          </div>
+          <img class="hero-slide__img" src="assets/img/promo/hora-do-play/monitor lg.png" alt="Monitor LG UltraGear ultrawide curvo" loading="lazy" />
+        </div>
       </div>
 
       <div class="slide-box">
-        <img class="img-desktop" src="assets/img/slide/2.jpg" alt="Desbrave o universo gamer: consoles PlayStation 5 e Nintendo Switch" loading="lazy" />
-        <img class="img-mobile" src="assets/img/slide/2 mobile.jpg" alt="Desbrave o universo gamer: consoles PlayStation 5 e Nintendo Switch" loading="lazy" />
+        <div class="hero-slide">
+          <div class="hero-slide__text">
+            <span class="hero-slide__tag">Games</span>
+            <h2 class="hero-slide__title">Desbrave o universo gamer</h2>
+            <p class="hero-slide__desc">Consoles, jogos e controles para jogar sozinho ou com a galera.</p>
+            <a class="hero-slide__cta" href="games.html">Ver games <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+          </div>
+          <img class="hero-slide__img" src="assets/img/promo/hora-do-play/Ps5.png" alt="Console PlayStation 5 com God of War Ragnarök" loading="lazy" />
+        </div>
       </div>
 
       <div class="slide-box">
-        <img class="img-desktop" src="assets/img/slide/cadeiras 3.jpg" alt="Cadeiras gamer ThunderX3" loading="lazy" />
-        <img class="img-mobile" src="assets/img/slide/3 cadeira mobile.jpg" alt="Cadeiras gamer ThunderX3" loading="lazy" />
+        <div class="hero-slide">
+          <div class="hero-slide__text">
+            <span class="hero-slide__tag">Cadeiras</span>
+            <h2 class="hero-slide__title">Conforto para longas maratonas</h2>
+            <p class="hero-slide__desc">Cadeiras gamer e ergonômicas para jogar e trabalhar por horas.</p>
+            <a class="hero-slide__cta" href="cadeiras.html">Ver cadeiras <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+          </div>
+          <img class="hero-slide__img" src="assets/img/promo/dep-auto/cadeira-gamer-removebg-preview.png" alt="Cadeira gamer branca e preta" loading="lazy" />
+        </div>
       </div>
 
       <button type="button" class="slider-arrow slider-arrow--prev" aria-label="Slide anterior">
@@ -53,30 +96,47 @@
       </div>
     </div>
   </section>
-  <br>
 
-  <br>
+  <!-- ENCONTRE O PC IDEAL -->
+  <section class="pc-profiles" aria-labelledby="pc-profiles-title">
+    <h1 id="pc-profiles-title">Encontre o PC ideal</h1>
+    <p class="pc-profiles__subtitle">Diga como você usa o computador e a gente mostra o que combina com você.</p>
 
-  <!-- TITULO PRIMEIRA PARTE -->
-  <h1>PC PARA GERAL</h1>
-
-  <div class="tit_pcs_gverd">
-    <div class="col-md-6 col-xs-12 pd_r">
-      <div class="item1">
-        <img src="https://img.terabyteshop.com.br/menu-pc/home--office.png" class="img__ninja" alt="Home Office" loading="lazy">
+    <ul class="pc-profiles__grid">
+      <li>
+        <a class="pc-profile" href="cadeiras.html">
+          <img class="pc-profile__img" src="assets/img/promo/dep-auto/Yama.PNG" alt="" loading="lazy" />
+          <span class="pc-profile__title">Home Office</span>
+          <span class="pc-profile__desc">Conforto e foco para trabalhar e estudar.</span>
+          <span class="pc-profile__cta">Ver cadeiras <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span>
         </a>
-        <p>Home Office</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-xs-12 pd_l">
-      <div class="item2">
-        <img src="https://img.terabyteshop.com.br/menu-pc/pc--gamer.png" class="img__ninja" alt="PC Gamer" loading="lazy">
+      </li>
+      <li>
+        <a class="pc-profile" href="gabinetes.html">
+          <img class="pc-profile__img" src="assets/img/promo/hora-do-play/rise gabinete.png" alt="" loading="lazy" />
+          <span class="pc-profile__title">PC Gamer</span>
+          <span class="pc-profile__desc">Desempenho e RGB para jogar no máximo.</span>
+          <span class="pc-profile__cta">Ver gabinetes <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span>
         </a>
-        <p>PC Gamer</p>
-      </div>
-    </div>
-  </div>
-  <br>
+      </li>
+      <li>
+        <a class="pc-profile" href="monitor.html">
+          <img class="pc-profile__img" src="assets/img/promo/dep-auto/-monitor.png" alt="" loading="lazy" />
+          <span class="pc-profile__title">Criação e Streaming</span>
+          <span class="pc-profile__desc">Tela de qualidade para editar, criar e transmitir.</span>
+          <span class="pc-profile__cta">Ver monitores <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span>
+        </a>
+      </li>
+      <li>
+        <a class="pc-profile" href="promocao.html">
+          <img class="pc-profile__img" src="assets/img/promo/dep-auto/kit-upgrade.png" alt="" loading="lazy" />
+          <span class="pc-profile__title">Kit Upgrade</span>
+          <span class="pc-profile__desc">Placa de vídeo, processador e memória para turbinar o seu PC.</span>
+          <span class="pc-profile__cta">Ver ofertas <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <!-- TITULO SEGUNDA PARTE -->
 
@@ -121,12 +181,35 @@
 
   <!-- BANNER PROMOCIONAL -->
   <br>
-  <div class="row">
-    <div class="banner-promocional">
-      <a class="banner" title="Os melhores preços em placas de vídeo. Confira!"><img
-          alt="Os melhores preços em placas de vídeo. Confira!" src="assets/img/promo/dep-auto/promoc.jpg" loading="lazy"></a>
+  <!-- PLACAS DE VÍDEO: as duas placas do catálogo; data-* seguem o contrato de cart.js -->
+  <section class="gpu-duel" aria-labelledby="gpu-duel-title">
+    <div class="gpu-duel__header">
+      <span class="gpu-duel__tag">Placas de vídeo</span>
+      <h2 class="gpu-duel__title" id="gpu-duel-title">Do Full HD ao 4K: escolha a sua</h2>
     </div>
-  </div>
+
+    <div class="gpu-duel__options">
+      <article class="gpu-option" data-id="promocao-01" data-name="Placa de Vídeo RTX 3060 TI Ventus 3X 8GD6X" data-price="1199.99" data-img="assets/img/promo/hora-do-play/placa-de-video-rtx-3060-ti-transformed.png">
+        <img class="gpu-option__img" src="assets/img/promo/hora-do-play/placa-de-video-rtx-3060-ti-transformed.png" alt="" loading="lazy" />
+        <span class="gpu-option__profile">Full HD no talo</span>
+        <h3 class="gpu-option__name">RTX 3060 Ti Ventus 3X 8GB</h3>
+        <p class="gpu-option__desc">Alta taxa de quadros em 1080p pagando o preço justo.</p>
+        <p class="gpu-option__price">R$ 1.199,99</p>
+        <button type="button" class="gpu-option__buy js-add-to-cart js-buy-now">Comprar</button>
+      </article>
+
+      <span class="gpu-duel__or" aria-hidden="true">ou</span>
+
+      <article class="gpu-option" data-id="home-03" data-name="RTX 4090 Gaming Trio MSI NVIDIA GeForce" data-price="5099.99" data-img="assets/img/promo/hora-do-play/4090 ².png">
+        <img class="gpu-option__img" src="assets/img/promo/hora-do-play/4090.png" alt="" loading="lazy" />
+        <span class="gpu-option__profile">4K sem concessões</span>
+        <h3 class="gpu-option__name">RTX 4090 Gaming Trio 24GB</h3>
+        <p class="gpu-option__desc">O topo de linha para jogar em 4K com tudo no máximo.</p>
+        <p class="gpu-option__price">R$ 5.099,99</p>
+        <button type="button" class="gpu-option__buy js-add-to-cart js-buy-now">Comprar</button>
+      </article>
+    </div>
+  </section>
   <br>
 
   <!-- EM ALTA/CARD ANIMADO-->
