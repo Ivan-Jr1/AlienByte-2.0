@@ -1365,22 +1365,141 @@
     /* PAGE DE DEPARTAMENTO */
 
 
-    /* PAGE BANNER PROMOCIONAL */
-
-    .banner-promocional {
-      padding: 30px 0px
+    /* PLACAS DE VÍDEO: duas opções lado a lado, com a cor de destaque do tema */
+    .gpu-duel {
+      max-width: 1250px;
+      margin: var(--space-6) auto;
+      padding: var(--space-5) clamp(var(--space-4), 5vw, var(--space-6));
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 20% 60%, rgba(var(--secondary-rgb), 0.18), transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(var(--secondary-rgb), 0.18), transparent 40%),
+        var(--primary);
+      color: var(--text-color-light);
     }
 
-    .banner-promocional img {
-      width: 98%;
-      margin: auto;
-      display: block;
-      border-radius: 6px
+    .gpu-duel__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
     }
 
-    @media screen and (max-width: 990px) {
-      .banner-promocional {
-        padding: 20px 15px
+    .gpu-duel__tag,
+    .gpu-option__profile {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* sobrescreve o h2 global (pequeno e fino), pensado para o rodapé */
+    .gpu-duel__title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-color-light);
+    }
+
+    .gpu-duel__options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    .gpu-duel__or {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--secondary);
+      border-radius: 50%;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .gpu-option {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      border: 1px solid var(--surface-elevated-shadow);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      text-align: center;
+    }
+
+    .gpu-option__img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      margin-bottom: var(--space-2);
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
+    }
+
+    .gpu-option__name {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--text-color-light);
+    }
+
+    .gpu-option__desc {
+      flex: 1;
+      max-width: 320px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .gpu-option__price {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--text-color-light);
+    }
+
+    .gpu-option__buy {
+      min-height: 44px;
+      padding: 0 var(--space-6);
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--secondary);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+
+    .gpu-option__buy:hover,
+    .gpu-option__buy:focus-visible {
+      background: var(--accent-hover);
+    }
+
+    .gpu-option__buy:focus-visible {
+      outline: 2px solid var(--text-color-light);
+      outline-offset: 3px;
+    }
+
+    @media screen and (max-width: 760px) {
+      .gpu-duel {
+        margin: var(--space-5) var(--space-3);
+      }
+
+      .gpu-duel__options {
+        grid-template-columns: 1fr;
+      }
+
+      .gpu-duel__or {
+        justify-self: center;
+      }
+
+      .gpu-option__img {
+        height: 150px;
       }
     }
 
