@@ -88,6 +88,17 @@
       height: auto;
     }
 
+    /* texto só para leitores de tela: rótulos de campos e controles que não aparecem na tela */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
     nav {
       position: fixed;
       top: 0;
@@ -2250,6 +2261,182 @@
         background: linear-gradient(135deg, var(--secondary), var(--primary-color));
         color: var(--text-color-dark);
         border: none;
+      }
+    }
+
+    /* RECUPERAR SENHA: mesmo cartão escuro do login, numa coluna só */
+    .recovery-card {
+      width: min(460px, 94vw);
+      margin: var(--space-6) auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-6) var(--space-5);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid rgba(var(--secondary-rgb), 0.15);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(var(--secondary-rgb), 0.08);
+      text-align: center;
+    }
+
+    .recovery-step {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .recovery-step[hidden] {
+      display: none;
+    }
+
+    .recovery-step .form-title:focus {
+      outline: none;
+    }
+
+    .recovery-step__icon {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(var(--secondary-rgb), 0.12);
+      color: var(--secondary);
+      font-size: 2rem;
+    }
+
+    .recovery-step__icon--success {
+      background: var(--secondary);
+      color: #000;
+    }
+
+    .recovery-step__text {
+      max-width: 340px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .recovery-step__text strong {
+      color: var(--text-color-light);
+      overflow-wrap: anywhere;
+    }
+
+    .recovery-form {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-2);
+    }
+
+    .form-error {
+      min-height: 1.2em;
+      font-size: var(--text-xs);
+      color: #ff8a8a;
+      text-align: left;
+    }
+
+    .recovery-demo-note {
+      display: flex;
+      gap: var(--space-2);
+      max-width: 340px;
+      padding: var(--space-2) var(--space-3);
+      border: 1px dashed var(--surface-elevated-shadow);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-xs);
+      color: var(--text-muted-2);
+      text-align: left;
+    }
+
+    .recovery-demo-note i {
+      flex-shrink: 0;
+      font-size: 1rem;
+      color: var(--secondary);
+    }
+
+    /* link e botão de "voltar" com a mesma cara de .form-link */
+    .recovery-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      min-height: 44px;
+      border: none;
+      background: none;
+      font: inherit;
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+
+    .recovery-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-input--with-toggle {
+      padding-right: 48px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: none;
+      background: none;
+      color: var(--text-muted-2);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover,
+    .password-toggle:focus-visible {
+      color: var(--secondary);
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: -4px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* o ícone do campo fica fixo à esquerda; o do botão de mostrar senha não deve herdar essa posição */
+    .form-input-group .password-toggle i {
+      position: static;
+      color: inherit;
+    }
+
+    .password-rules {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      margin: var(--space-1) 0 var(--space-2);
+      list-style: none;
+      font-size: var(--text-xs);
+      color: var(--text-muted-2);
+      text-align: left;
+    }
+
+    .password-rules__item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: color var(--transition-fast);
+    }
+
+    .password-rules__item.is-met {
+      color: var(--secondary);
+    }
+
+    @media (max-width: 480px) {
+      .recovery-card {
+        margin: var(--space-4) auto;
+        padding: var(--space-5) var(--space-4);
       }
     }
 
