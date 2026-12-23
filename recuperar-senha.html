@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="shortcut icon" href="assets/img/alienn.ico" type="image/x-icon">
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/season.js"></script>
+  <script src="assets/js/password-recovery.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Recupere o acesso à sua conta AlienByte criando uma nova senha." />
+  <title>Recuperar senha | AlienByte</title>
+</head>
+
+<body>
+  <div id="nav-placeholder"></div>
+
+  <main>
+    <!-- fluxo demonstrativo: o site não tem backend, então nenhum e-mail é enviado e nenhuma senha é salva -->
+    <div class="recovery-card">
+      <span class="form-brand">Alien<span class="logo-accent">Byte</span></span>
+
+      <!-- ETAPA 1: informar o e-mail -->
+      <section class="recovery-step" data-step="email" aria-labelledby="recovery-email-title">
+        <span class="recovery-step__icon" aria-hidden="true"><i class="bx bx-lock-open-alt"></i></span>
+        <h1 class="form-title" id="recovery-email-title" tabindex="-1">Esqueceu a senha?<span class="form-title__sub">Acontece até com os melhores jogadores</span></h1>
+        <p class="recovery-step__text">Informe o e-mail da sua conta e enviaremos um link para você criar uma nova senha.</p>
+
+        <form class="recovery-form" id="recovery-email-form" novalidate>
+          <div class="form-input-group">
+            <label for="recovery-email" class="sr-only">E-mail</label>
+            <i class="bx bx-envelope" aria-hidden="true"></i>
+            <input type="email" id="recovery-email" class="form-input" placeholder="Seu e-mail" autocomplete="email" required aria-describedby="recovery-email-error">
+          </div>
+          <p class="form-error" id="recovery-email-error" aria-live="polite"></p>
+          <button type="submit" class="form-button">Enviar link</button>
+        </form>
+
+        <a href="conta.html" class="form-link recovery-back"><i class="bx bx-left-arrow-alt" aria-hidden="true"></i> Voltar para o login</a>
+      </section>
+
+      <!-- ETAPA 2: aviso de link enviado -->
+      <section class="recovery-step" data-step="sent" aria-labelledby="recovery-sent-title" hidden>
+        <span class="recovery-step__icon" aria-hidden="true"><i class="bx bx-envelope"></i></span>
+        <h1 class="form-title" id="recovery-sent-title" tabindex="-1">Verifique seu e-mail<span class="form-title__sub">As instruções estão a caminho</span></h1>
+        <!-- mensagem neutra: não revela se o e-mail tem conta, para ninguém descobrir quem é cliente -->
+        <p class="recovery-step__text">Se houver uma conta com <strong class="recovery-email-echo"></strong>, você vai receber um link para criar uma nova senha. Confira também a caixa de spam.</p>
+
+        <p class="recovery-demo-note"><i class="bx bx-info-circle" aria-hidden="true"></i> Projeto demonstrativo: nenhum e-mail é enviado. Use o botão abaixo para continuar como se tivesse aberto o link.</p>
+
+        <button type="button" class="form-button" id="recovery-open-link">Simular link do e-mail</button>
+        <button type="button" class="form-link recovery-back" id="recovery-change-email"><i class="bx bx-left-arrow-alt" aria-hidden="true"></i> Usar outro e-mail</button>
+      </section>
+
+      <!-- ETAPA 3: criar a nova senha -->
+      <section class="recovery-step" data-step="reset" aria-labelledby="recovery-reset-title" hidden>
+        <span class="recovery-step__icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+        <h1 class="form-title" id="recovery-reset-title" tabindex="-1">Crie uma nova senha<span class="form-title__sub">Escolha uma que você não usou antes</span></h1>
+
+        <form class="recovery-form" id="recovery-reset-form" novalidate>
+          <div class="form-input-group">
+            <label for="recovery-password" class="sr-only">Nova senha</label>
+            <i class="bx bx-lock-alt" aria-hidden="true"></i>
+            <input type="password" id="recovery-password" class="form-input form-input--with-toggle" placeholder="Nova senha" autocomplete="new-password" required aria-describedby="recovery-rules">
+            <button type="button" class="password-toggle" aria-controls="recovery-password" aria-pressed="false" aria-label="Mostrar senha">
+              <i class="bx bx-show" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <ul class="password-rules" id="recovery-rules" aria-label="Requisitos da senha">
+            <li class="password-rules__item" data-rule="length"><i class="bx bx-circle" aria-hidden="true"></i> Pelo menos 8 caracteres</li>
+            <li class="password-rules__item" data-rule="case"><i class="bx bx-circle" aria-hidden="true"></i> Letras maiúsculas e minúsculas</li>
+            <li class="password-rules__item" data-rule="number"><i class="bx bx-circle" aria-hidden="true"></i> Pelo menos um número</li>
+          </ul>
+
+          <div class="form-input-group">
+            <label for="recovery-password-confirm" class="sr-only">Confirmar nova senha</label>
+            <i class="bx bx-lock-alt" aria-hidden="true"></i>
+            <input type="password" id="recovery-password-confirm" class="form-input form-input--with-toggle" placeholder="Confirmar nova senha" autocomplete="new-password" required aria-describedby="recovery-reset-error">
+            <button type="button" class="password-toggle" aria-controls="recovery-password-confirm" aria-pressed="false" aria-label="Mostrar confirmação de senha">
+              <i class="bx bx-show" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="form-error" id="recovery-reset-error" aria-live="polite"></p>
+          <button type="submit" class="form-button">Salvar nova senha</button>
+        </form>
+      </section>
+
+      <!-- ETAPA 4: sucesso -->
+      <section class="recovery-step" data-step="done" aria-labelledby="recovery-done-title" hidden>
+        <span class="recovery-step__icon recovery-step__icon--success" aria-hidden="true"><i class="bx bx-check"></i></span>
+        <h1 class="form-title" id="recovery-done-title" tabindex="-1">Senha alterada<span class="form-title__sub">Tudo pronto para voltar ao jogo</span></h1>
+        <p class="recovery-step__text">Agora é só entrar com o seu e-mail e a nova senha.</p>
+        <p class="recovery-demo-note"><i class="bx bx-info-circle" aria-hidden="true"></i> Projeto demonstrativo: a senha não foi salva em lugar nenhum.</p>
+        <a href="conta.html" class="form-button recovery-cta">Ir para o login</a>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/include.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/wishlist.js"></script>
+</body>
+
+</html>
